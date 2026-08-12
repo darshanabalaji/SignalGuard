@@ -1,0 +1,776 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101820;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 25px;
+    background: #17232c;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #b8c4cc;
+}
+
+.status {
+    margin: 20px auto;
+    padding: 15px;
+    width: 80%;
+    max-width: 600px;
+    background: #1c2b34;
+    border-radius: 10px;
+}
+
+.status h2 {
+    margin-bottom: 10px;
+}
+
+#systemStatus {
+    font-weight: bold;
+}
+
+.intersection {
+    position: relative;
+    width: 800px;
+    height: 500px;
+    max-width: 95%;
+    margin: 20px auto;
+    background: #303030;
+    overflow: hidden;
+}
+
+.road {
+    position: absolute;
+    background: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.road-top,
+.road-bottom {
+    width: 180px;
+    height: 100%;
+    left: 310px;
+}
+
+.road-top {
+    top: 0;
+}
+
+.road-bottom {
+    bottom: 0;
+}
+
+.road-left,
+.road-right {
+    width: 100%;
+    height: 180px;
+    top: 160px;
+}
+
+.road-left {
+    left: 0;
+}
+
+.road-right {
+    right: 0;
+}
+
+.junction {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+
+/* Four traffic signal positions */
+
+.signal {
+    position: absolute;
+    z-index: 10;
+}
+
+/* ROAD A - TOP */
+.signal-a {
+    top: 20px;
+    left: 325px;
+}
+
+/* ROAD D - BOTTOM */
+.signal-d {
+    bottom: 20px;
+    left: 325px;
+}
+
+/* ROAD B - LEFT */
+.signal-b {
+    left: 20px;
+    top: 205px;
+}
+
+/* ROAD C - RIGHT */
+.signal-c {
+    right: 20px;
+    top: 205px;
+}
+
+/* Traffic light appearance */
+
+.signal .traffic-light {
+    padding: 6px;
+}
+
+.signal .light {
+    width: 30px;
+    height: 30px;
+    margin: 5px;
+}
+
+.traffic-light {
+    background: #111;
+    padding: 12px;
+    border-radius: 15px;
+}
+
+.light {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    margin: 8px;
+    background: #333;
+}
+
+.red {
+    background: #ff3333;
+}
+
+.yellow {
+    background: #333;
+}
+
+.green {
+    background: #333;
+}
+
+.timer {
+    margin-top: 10px;
+    background: #111;
+    padding: 8px;
+    border-radius: 8px;
+}
+/* Four traffic signal positions */
+/* Signal Health Dashboard */
+
+.health-panel {
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 800px;
+    background: #1c2b34;
+    border-radius: 12px;
+}
+
+.health-panel h2 {
+    margin-bottom: 15px;
+}
+
+.health-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.health-card {
+    background: #263943;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.health-card h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.health-card p {
+    font-weight: bold;
+}
+
+.backup-status {
+    margin-top: 15px;
+    padding: 12px;
+    background: #263943;
+    border-radius: 10px;
+}
+
+.backup-status h3 {
+    margin-bottom: 5px;
+}
+
+.backup-status p {
+    font-weight: bold;
+}
+
+/* Fault Simulation */
+
+.fault-controls {
+    margin-top: 20px;
+    padding: 15px;
+    background: #342626;
+    border-radius: 10px;
+}
+
+.fault-controls h3 {
+    margin-bottom: 10px;
+}
+
+#faultButton {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #d62828;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#faultButton:hover {
+    background: #b71c1c;
+}
+
+/* Event History */
+
+.event-panel {
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 800px;
+    background: #1c2b34;
+    border-radius: 12px;
+}
+
+.event-panel h2 {
+    margin-bottom: 15px;
+}
+
+#eventLog {
+    background: #111a20;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    min-height: 60px;
+}
+
+.event {
+    padding: 10px;
+    margin-bottom: 8px;
+    background: #263943;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.empty-log {
+    color: #9aa7af;
+    text-align: center;
+}
+
+/* System Control Panel */
+
+.control-panel {
+    margin: 20px auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 800px;
+    background: #1c2b34;
+    border-radius: 12px;
+}
+
+.control-panel h2 {
+    margin-bottom: 15px;
+}
+
+.control-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.control-buttons button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#startButton {
+    background: #198754;
+}
+
+#pauseButton {
+    background: #d39e00;
+}
+
+#resetButton {
+    background: #6c757d;
+}
+
+.control-buttons button:hover {
+    opacity: 0.85;
+}
+
+.simulation-time {
+    margin-top: 20px;
+    padding: 12px;
+    background: #263943;
+    border-radius: 10px;
+}
+
+.simulation-time h3 {
+    margin-bottom: 5px;
+}
+
+#simulationTime {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* =================================
+   FOUR-SIGNAL INTERSECTION LAYOUT
+   ================================= */
+
+.intersection {
+    position: relative;
+    width: 800px;
+    height: 500px;
+    max-width: 95%;
+    margin: 20px auto;
+    background: #303030;
+    overflow: hidden;
+}
+
+/* ================================
+   ROADS
+   ================================ */
+
+.road {
+    position: absolute;
+    background: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* Vertical roads */
+
+.road-top,
+.road-bottom {
+    width: 180px;
+    height: 100%;
+    left: 310px;
+}
+
+/* Horizontal roads */
+
+.road-left,
+.road-right {
+    width: 100%;
+    height: 180px;
+    top: 160px;
+}
+
+/* ================================
+   ROAD LABELS
+   ================================ */
+
+.road > span {
+    position: absolute;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 30;
+}
+
+/* ROAD A - label above signal */
+
+.road-top > span {
+    top: 5px;
+    left: 65px;
+}
+
+/* ROAD B - label above signal */
+
+.road-left > span {
+    top: 5px;
+    left: 25px;
+}
+
+/* ROAD C - label above signal */
+
+.road-right > span {
+    top: 5px;
+    right: 25px;
+}
+
+/* ROAD D - keep at bottom */
+
+.road-bottom > span {
+    bottom: 5px;
+    left: 65px;
+}
+
+
+/* ================================
+   TRAFFIC SIGNALS
+   ================================ */
+
+.signal {
+    position: absolute;
+    background: #111;
+    padding: 6px;
+    border-radius: 10px;
+    width: 54px;
+    z-index: 20;
+}
+
+/* Lights */
+
+.signal .light {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 4px auto;
+    background: #333;
+}
+
+
+/* ================================
+   ROAD A SIGNAL
+   ================================ */
+
+.signal-a {
+    top: 25px;
+    left: 63px;
+}
+
+
+/* ================================
+   ROAD B SIGNAL
+   ================================ */
+
+.signal-b {
+    top: 25px;
+    left: 25px;
+}
+
+
+/* ================================
+   ROAD C SIGNAL
+   ================================ */
+
+.signal-c {
+    top: 25px;
+    right: 25px;
+}
+
+
+/* ================================
+   ROAD D SIGNAL
+   ================================ */
+
+.signal-d {
+    bottom: 25px;
+    left: 63px;
+}
+
+
+/* =================================
+   COUNTDOWN TIMERS
+   ================================= */
+
+.signal-timer {
+    position: absolute;
+    background: #111;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    z-index: 30;
+}
+
+/* Road A */
+
+/* Road A timer */
+.road-top .signal-timer {
+    top: 190px;
+    left: 65px;
+}
+
+/* Road B timer */
+.road-left .signal-timer {
+    top: 190px;
+    left: 25px;
+}
+
+/* Road C timer */
+.road-right .signal-timer {
+    top: 190px;
+    right: 25px;
+}
+
+/* Road D timer */
+.road-bottom .signal-timer {
+    bottom: 190px;
+    left: 65px;
+}
+
+/* =================================
+   ZEBRA CROSSINGS
+   ================================= */
+
+.zebra {
+    position: absolute;
+    z-index: 8;
+    pointer-events: none;
+}
+
+
+/* Top crossing */
+
+.zebra-top {
+    top: 145px;
+    left: 300px;
+    width: 200px;
+    height: 20px;
+
+    background: repeating-linear-gradient(
+        to right,
+        white 0px,
+        white 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+
+/* Bottom crossing */
+
+.zebra-bottom {
+    bottom: 145px;
+    left: 300px;
+    width: 200px;
+    height: 20px;
+
+    background: repeating-linear-gradient(
+        to right,
+        white 0px,
+        white 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+
+/* Left crossing */
+
+.zebra-left {
+    left: 290px;
+    top: 150px;
+    width: 20px;
+    height: 200px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+
+/* Right crossing */
+
+.zebra-right {
+    right: 290px;
+    top: 150px;
+    width: 20px;
+    height: 200px;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        white 0px,
+        white 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+/* =================================
+   TRAFFIC VEHICLES
+   ================================= */
+
+.traffic-vehicles {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.vehicle {
+    position: absolute;
+    font-size: 26px;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: none;
+}
+
+
+/* =================================
+   VERTICAL TRAFFIC
+   ROAD A / ROAD D
+   ================================= */
+
+/* Vehicles coming from Road A */
+
+.vehicle-a1 {
+    left: 365px;
+    top: -40px;
+    animation: moveDown 8s linear infinite;
+}
+
+.vehicle-a2 {
+    left: 415px;
+    top: -180px;
+    animation: moveDown 10s linear infinite;
+}
+
+
+/* Vehicles coming from Road D */
+
+.vehicle-d1 {
+    left: 365px;
+    top: 540px;
+    animation: moveUp 9s linear infinite;
+}
+
+.vehicle-d2 {
+    left: 415px;
+    top: 650px;
+    animation: moveUp 11s linear infinite;
+}
+
+
+/* =================================
+   HORIZONTAL TRAFFIC
+   ROAD B / ROAD C
+   ================================= */
+
+/* Vehicles coming from Road B */
+
+.vehicle-b1 {
+    left: -50px;
+    top: 220px;
+    animation: moveRight 8s linear infinite;
+}
+
+.vehicle-b2 {
+    left: -180px;
+    top: 270px;
+    animation: moveRight 10s linear infinite;
+}
+
+
+/* Vehicles coming from Road C */
+
+.vehicle-c1 {
+    left: 850px;
+    top: 220px;
+    animation: moveLeft 9s linear infinite;
+}
+
+.vehicle-c2 {
+    left: 980px;
+    top: 270px;
+    animation: moveLeft 11s linear infinite;
+}
+
+
+/* =================================
+   VEHICLE MOVEMENT
+   ================================= */
+
+@keyframes moveDown {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(580px);
+    }
+
+}
+
+
+@keyframes moveUp {
+
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-580px);
+    }
+
+}
+
+
+@keyframes moveRight {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(900px);
+    }
+
+}
+
+
+@keyframes moveLeft {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-900px);
+    }
+
+}

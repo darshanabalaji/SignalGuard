@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalGuard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🚦 SignalGuard</h1>
+        <p>Fault-Tolerant Traffic Signal Monitoring System</p>
+    </header>
+
+    <main>
+
+        <section class="status">
+            <h2>System Status</h2>
+            <p id="systemStatus">🟢 SYSTEM OPERATIONAL</p>
+        </section>
+
+        <section class="health-panel">
+
+    <h2>Signal Health</h2>
+
+    <div class="health-grid">
+
+        <div class="health-card">
+            <h3>ROAD A</h3>
+            <p id="healthA">🟢 HEALTHY</p>
+        </div>
+
+        <div class="health-card">
+            <h3>ROAD B</h3>
+            <p id="healthB">🟢 HEALTHY</p>
+        </div>
+
+        <div class="health-card">
+            <h3>ROAD C</h3>
+            <p id="healthC">🟢 HEALTHY</p>
+        </div>
+
+        <div class="health-card">
+            <h3>ROAD D</h3>
+            <p id="healthD">🟢 HEALTHY</p>
+        </div>
+
+    </div>
+
+    <div class="backup-status">
+        <h3>Backup System</h3>
+        <p id="backupStatus">⚪ STANDBY</p>
+    </div>
+
+    <div class="fault-controls">
+
+    <h3>Fault Simulation</h3>
+
+    <button id="faultButton">
+        ⚠️ INJECT RANDOM ROAD  FAULT
+    </button>
+
+</div>
+
+</section>
+
+<section class="control-panel">
+
+    <h2>System Controls</h2>
+
+    <div class="control-buttons">
+
+        <button id="startButton">
+            ▶️ START SYSTEM
+        </button>
+
+        <button id="pauseButton">
+            ⏸️ PAUSE SYSTEM
+        </button>
+
+        <button id="resetButton">
+            🔄 RESET SYSTEM
+        </button>
+
+    </div>
+
+    <div class="simulation-time">
+
+        <h3>Simulation Time</h3>
+
+        <p id="simulationTime">08:00 </p>
+
+    </div>
+
+    <div class="traffic-condition">
+
+    <h3>Traffic Condition</h3>
+
+    <p id="trafficCondition">🌅 MORNING PEAK</p>
+
+</div>
+
+</section>
+
+<section class="event-panel">
+
+    <h2>Event History</h2>
+
+    <div id="eventLog">
+        <p class="empty-log">No events recorded.</p>
+    </div>
+
+</section>
+
+<section class="intersection">
+
+    <!-- ================================
+     ZEBRA CROSSINGS
+     ================================ -->
+
+<div class="zebra zebra-top"></div>
+<div class="zebra zebra-bottom"></div>
+<div class="zebra zebra-left"></div>
+<div class="zebra zebra-right"></div>
+
+
+<!-- ================================
+     VEHICLES
+     ================================ -->
+
+<div class="traffic-vehicles">
+
+    <!-- Vertical traffic -->
+    <div class="vehicle car vehicle-a1">🚗</div>
+    <div class="vehicle bike vehicle-a2">🏍️</div>
+    <div class="vehicle bus vehicle-d1">🚌</div>
+    <div class="vehicle car vehicle-d2">🚙</div>
+
+    <!-- Horizontal traffic -->
+    <div class="vehicle car vehicle-b1">🚗</div>
+    <div class="vehicle bike vehicle-b2">🏍️</div>
+    <div class="vehicle bus vehicle-c1">🚌</div>
+    <div class="vehicle car vehicle-c2">🚙</div>
+
+</div>
+
+    <!-- ROAD A -->
+    <div class="road road-top">
+        <span>ROAD A</span>
+
+        <div class="signal signal-a">
+            <div class="light red" id="redA"></div>
+            <div class="light yellow" id="yellowA"></div>
+            <div class="light green" id="greenA"></div>
+        </div>
+
+        <div class="signal-timer" id="timerA">10 sec</div>
+    </div>
+
+
+    <!-- ROAD B -->
+    <div class="road road-left">
+        <span>ROAD B</span>
+
+        <div class="signal signal-b">
+            <div class="light red" id="redB"></div>
+            <div class="light yellow" id="yellowB"></div>
+            <div class="light green" id="greenB"></div>
+        </div>
+
+        <div class="signal-timer" id="timerB">10 sec</div>
+    </div>
+
+
+    <!-- ROAD C -->
+    <div class="road road-right">
+        <span>ROAD C</span>
+
+        <div class="signal signal-c">
+            <div class="light red" id="redC"></div>
+            <div class="light yellow" id="yellowC"></div>
+            <div class="light green" id="greenC"></div>
+        </div>
+
+        <div class="signal-timer" id="timerC">10 sec</div>
+    </div>
+
+
+    <!-- ROAD D -->
+    <div class="road road-bottom">
+        <span>ROAD D</span>
+
+        <div class="signal signal-d">
+            <div class="light red" id="redD"></div>
+            <div class="light yellow" id="yellowD"></div>
+            <div class="light green" id="greenD"></div>
+        </div>
+
+        <div class="signal-timer" id="timerD">10 sec</div>
+    </div>
+
+</section>
+
+        
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
